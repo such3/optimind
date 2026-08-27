@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OptiMind — Project Workflow</title>
+<meta name="description" content="OptiMind: a machine-learning pass-sequence predictor for LLVM. Build roadmap, module breakdown, and demo plan." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #0f131a;
+    --panel:         #161c26;
+    --panel-2:       #1c2330;
+    --line:          #2a3243;
+    --text:          #e7ebf2;
+    --text-dim:      #98a2b5;
+    --text-faint:    #626d80;
+    --amber:         #e6a13d;
+    --amber-dim:     #7a5a2a;
+    --teal:          #5fd0bd;
+    --teal-dim:      #2f5c54;
+    --danger:        #e0685a;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius: 10px;
+    --maxw: 980px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(95,208,189,0.06), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(230,161,61,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:var(--teal); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  :focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,19,26,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+  }
+  .brand{
+    font-family:var(--mono); font-weight:600; font-size:14px;
+    color:var(--text); letter-spacing:0.02em;
+  }
+  .brand .dot{ color:var(--teal); }
+  .toplinks{ display:flex; gap:22px; font-family:var(--mono); font-size:12.5px; }
+  .toplinks a{ color:var(--text-dim); }
+  .toplinks a:hover{ color:var(--teal); }
+  @media (max-width:640px){ .toplinks{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:72px 0 40px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
+    color:var(--amber); text-transform:uppercase; margin:0 0 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:8px; height:8px; border-radius:50%;
+    background:var(--amber); box-shadow:0 0 0 3px rgba(230,161,61,0.18);
+    flex:none;
+  }
+  h1.title{
+    font-family:var(--mono); font-weight:700;
+    font-size:clamp(34px, 6vw, 56px);
+    margin:0 0 14px; letter-spacing:-0.01em; color:var(--text);
+  }
+  .tagline{
+    font-size:17px; color:var(--text-dim); max-width:640px; margin:0 0 32px;
+  }
+  .tagline b{ color:var(--text); font-weight:600; }
+
+  /* pipeline signature */
+  .pipeline{
+    font-family:var(--mono); font-size:13px;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px;
+    overflow-x:auto;
+  }
+  .pipeline .prompt{ color:var(--text-faint); }
+  .pipeline .flag{ color:var(--text-dim); }
+  .pipeline .quote{ color:var(--text-faint); }
+  .stagewrap{ display:inline; white-space:normal; word-break:break-word; }
+  .stage{
+    display:inline-block;
+    color:var(--teal);
+    border-bottom:1px dashed var(--teal-dim);
+    padding:1px 2px;
+  }
+  .stage:hover{ color:var(--amber); border-bottom-color:var(--amber-dim); text-decoration:none; }
+  .comma{ color:var(--text-faint); }
+  .pipeline-cite{
+    margin-top:14px; font-size:12px; color:var(--text-faint); font-family:var(--mono);
+  }
+  .pipeline-cite b{ color:var(--text-dim); font-weight:500; }
+
+  /* ---------- Sections ---------- */
+  section{ padding:56px 0; border-top:1px solid var(--line); }
+  .sec-head{ margin-bottom:28px; }
+  .sec-num{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    letter-spacing:0.1em;
+  }
+  h2.sec-title{
+    font-family:var(--mono); font-size:26px; margin:6px 0 10px; color:var(--text);
+  }
+  .sec-desc{ color:var(--text-dim); max-width:680px; font-size:15px; }
+
+  /* ---------- Roadmap timeline ---------- */
+  .timeline{ position:relative; margin-top:8px; }
+  .timeline::before{
+    content:''; position:absolute; left:19px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--line), var(--line));
+  }
+  .phase{
+    position:relative; padding:0 0 30px 56px;
+  }
+  .phase:last-child{ padding-bottom:0; }
+  .phase-node{
+    position:absolute; left:0; top:0;
+    width:40px; height:40px; border-radius:50%;
+    background:var(--panel-2); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:13px; font-weight:600; color:var(--amber);
+  }
+  .phase-name{ font-family:var(--mono); font-size:16px; color:var(--text); margin:2px 0 4px; }
+  .phase-focus{ color:var(--text-dim); font-size:14px; margin:0 0 8px; }
+  .phase-exit{
+    font-size:13px; color:var(--teal); background:rgba(95,208,189,0.07);
+    border:1px solid var(--teal-dim); border-radius:6px; padding:8px 12px; display:inline-block;
+  }
+  .phase-exit b{ color:var(--text); font-family:var(--mono); font-weight:500; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; display:block; margin-bottom:3px; color:var(--text-faint); }
+
+  /* ---------- Module cards ---------- */
+  .modgrid{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;
+  }
+  @media (max-width:720px){ .modgrid{ grid-template-columns:1fr; } }
+
+  .modcard{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .modcard-head{
+    display:flex; align-items:center; gap:10px;
+    padding:14px 16px; border-bottom:1px solid var(--line);
+  }
+  .modcard-num{
+    font-family:var(--mono); font-size:11px; color:var(--bg); background:var(--teal);
+    padding:2px 7px; border-radius:4px; font-weight:600;
+  }
+  .modcard-name{ font-family:var(--mono); font-size:14.5px; color:var(--text); }
+  .modcard-body{ padding:14px 16px 6px; }
+  .modcard-goal{ font-size:13.5px; color:var(--text-dim); margin:0 0 10px; }
+  .modcard-goal b{ color:var(--text); font-weight:600; }
+
+  details{ margin-bottom:12px; }
+  summary{
+    cursor:pointer; font-family:var(--mono); font-size:12px; color:var(--amber);
+    letter-spacing:0.03em; list-style:none; user-select:none;
+    padding:2px 0 10px;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::before{ content:'▸ '; color:var(--text-faint); }
+  details[open] summary::before{ content:'▾ '; }
+  details[open] summary{ color:var(--teal); }
+
+  ul.steps{ margin:0 0 12px; padding-left:18px; }
+  ul.steps li{ font-size:13.5px; color:var(--text-dim); margin-bottom:8px; }
+  ul.steps li::marker{ color:var(--text-faint); }
+
+  ol.steps{ margin:0 0 4px; padding-left:20px; }
+  ol.steps li{ font-size:14px; color:var(--text-dim); margin-bottom:10px; }
+  ol.steps li::marker{ color:var(--amber); font-family:var(--mono); font-size:13px; }
+  ol.steps b{ color:var(--text); font-weight:600; }
+
+  /* ---------- Testing/Demo two-up ---------- */
+  .twoup{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:8px; }
+  @media (max-width:720px){ .twoup{ grid-template-columns:1fr; } }
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  .panel-title{ font-family:var(--mono); font-size:15px; color:var(--text); margin:0 0 4px; }
+  .panel-sub{ font-size:13px; color:var(--text-faint); margin:0 0 14px; }
+
+  /* ---------- Footer ---------- */
+  footer{ border-top:1px solid var(--line); padding:36px 0 60px; }
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .pill{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    border:1px solid var(--line); background:var(--panel-2);
+    padding:5px 10px; border-radius:20px;
+  }
+  .citation{ font-size:12.5px; color:var(--text-faint); max-width:640px; }
+  .citation b{ color:var(--text-dim); font-weight:500; }
+  .foot-note{ font-size:12px; color:var(--text-faint); margin-top:18px; font-family:var(--mono); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">optimind<span class="dot">.</span>build</div>
+    <nav class="toplinks">
+      <a href="#overview">overview</a>
+      <a href="#roadmap">roadmap</a>
+      <a href="#modules">modules</a>
+      <a href="#testing-demo">testing &amp; demo</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">LLVM compiler research project</p>
+    <h1 class="title">OptiMind</h1>
+    <p class="tagline">
+      An ML-based adaptive optimization sequence predictor for LLVM — replacing fixed
+      <b>-O2 / -O3</b> presets with a fingerprint-driven, explainable pass sequence,
+      benchmarked live in a dashboard.
+    </p>
+
+    <div class="pipeline">
+      <span class="prompt">$</span> opt <span class="flag">-passes=</span><span class="quote">"</span><span class="stagewrap"><a class="stage" href="#mod-1">extract-fingerprint</a><span class="comma">,</span><a class="stage" href="#mod-2">generate-training-data</a><span class="comma">,</span><a class="stage" href="#mod-3">train-model</a><span class="comma">,</span><a class="stage" href="#mod-4">compile-and-benchmark</a><span class="comma">,</span><a class="stage" href="#mod-5">explain</a><span class="comma">,</span><a class="stage" href="#mod-6">dashboard</a></span><span class="quote">"</span> input.c
+      <div class="pipeline-cite">
+        <b>target</b> — beat the base paper's 21–23% average speedup over -O2, same benchmark set.
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-num">// 01</p>
+      <h2 class="sec-title">The idea</h2>
+    </div>
+    <p class="sec-desc" style="max-width:720px;">
+      Modern compilers expose dozens of independent optimization passes, but choosing and ordering
+      the right subset for a specific program — the phase-ordering problem — is still unsolved.
+      Most developers default to <b style="color:var(--text)">-O2</b> or <b style="color:var(--text)">-O3</b>,
+      which are rarely optimal for any one program's structure.
+    </p>
+    <p class="sec-desc" style="max-width:720px;">
+      Prior work trained a KNN model to predict a program-specific pass sequence from extracted
+      features, beating -O2 by an average of 21%, rising to 23% after a pass-reduction refinement
+      step — but it depends on an expensive per-program exhaustive search to generate training data,
+      and gives no way to see why a sequence was chosen.
+    </p>
+    <p class="sec-desc" style="max-width:720px;">
+      <b style="color:var(--text)">OptiMind</b> extracts a lightweight fingerprint directly from
+      LLVM IR (loop depth, branch density, instruction mix), trains a model that generalizes across
+      benchmark families instead of re-searching per program, and wraps the pipeline in a live
+      dashboard that compiles submitted code, benchmarks the predicted sequence against -O2/-O3,
+      and shows which features drove the recommendation.
+    </p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-num">// 02</p>
+      <h2 class="sec-title">Phase roadmap</h2>
+      <p class="sec-desc">
+        Five phases, built in order. Phase 2's modules can run in parallel once the fingerprint
+        schema is fixed.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="phase">
+        <div class="phase-node">0</div>
+        <div class="phase-name">Setup &amp; Research</div>
+        <p class="phase-focus">Environment, tooling, literature review.</p>
+        <div class="phase-exit"><b>exit criteria</b>LLVM/Clang toolchain builds; base paper re-read; repo scaffolded.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-node">1</div>
+        <div class="phase-name">Design</div>
+        <p class="phase-focus">Architecture, fingerprint schema, model plan, UI sketch.</p>
+        <div class="phase-exit"><b>exit criteria</b>Pipeline diagram + fingerprint schema + model choice signed off.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-node">2</div>
+        <div class="phase-name">Implementation</div>
+        <p class="phase-focus">Build the six modules — see full breakdown below.</p>
+        <div class="phase-exit"><b>exit criteria</b>Each module runs standalone on a test program.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-node">3</div>
+        <div class="phase-name">Integration &amp; Testing</div>
+        <p class="phase-focus">Wire modules into one pipeline, validate against target.</p>
+        <div class="phase-exit"><b>exit criteria</b>End-to-end run beats -O2 on held-out benchmarks.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-node">4</div>
+        <div class="phase-name">Demo &amp; Wrap-up</div>
+        <p class="phase-focus">Dashboard polish, demo script, write-up.</p>
+        <div class="phase-exit"><b>exit criteria</b>Live demo runs top-to-bottom without manual steps.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-num">// 03 — phase 2, expanded</p>
+      <h2 class="sec-title">Module breakdown</h2>
+      <p class="sec-desc">
+        Build in this order — each module produces the input the next one needs. Click a module to
+        expand its steps.
+      </p>
+    </div>
+
+    <div class="modgrid">
+
+      <div class="modcard" id="mod-1">
+        <div class="modcard-head"><span class="modcard-num">01</span><span class="modcard-name">feature-extractor</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> turn a C/C++ source file into a fixed-length numeric fingerprint of its LLVM IR.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>Invoke clang to emit LLVM IR (.ll) from a source file.</li>
+              <li>Parse the IR (llvmlite or opt's analysis passes) to compute loop depth, branch density, instruction-type histogram, function/block counts.</li>
+              <li>Normalize into one fixed-length feature vector per program.</li>
+              <li>Test on 3–5 small hand-picked programs first; sanity-check before scaling up.</li>
+              <li>Wrap as a reusable function: <code>extract_fingerprint(source_file) -&gt; vector</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="modcard" id="mod-2">
+        <div class="modcard-head"><span class="modcard-num">02</span><span class="modcard-name">training-data-generator</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> build the fingerprint → best-pass-sequence dataset the model learns from. Offline, one-time.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>Select/generate candidate pass sequences, starting from the base paper's set.</li>
+              <li>For each benchmark program (PolyBench, Shootout): extract its fingerprint, compile with each candidate sequence, and time execution.</li>
+              <li>Log rows as [fingerprint..., pass_sequence, execution_time].</li>
+              <li>Reduce search cost where possible — early-stop bad sequences, cache repeated sub-sequences.</li>
+              <li>Export the final dataset to CSV/parquet.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="modcard" id="mod-3">
+        <div class="modcard-head"><span class="modcard-num">03</span><span class="modcard-name">prediction-model</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> learn fingerprint → pass sequence, and generalize to programs it hasn't seen.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>Start with a KNN baseline to reproduce the base paper's approach on your own data.</li>
+              <li>Try a decision-tree / gradient-boosted model next; compare against the KNN baseline.</li>
+              <li>Split benchmark families into train/test so generalization — not memorization — is measured.</li>
+              <li>Track accuracy as speedup vs. -O2, not just classification accuracy.</li>
+              <li>Save the trained model (pickle/joblib) so the dashboard can load it without retraining.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="modcard" id="mod-4">
+        <div class="modcard-head"><span class="modcard-num">04</span><span class="modcard-name">compile-and-benchmark-engine</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> given a program and a predicted sequence, produce a fair, reproducible speed comparison.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>Write a function that takes source + a pass sequence and invokes opt/clang to build a binary.</li>
+              <li>Also build the same program with -O2 and -O3 for comparison.</li>
+              <li>Run all three binaries multiple times; take a stable timing measure (median of N runs).</li>
+              <li>Return a structured result: <code>{predicted_time, o2_time, o3_time, speedup_vs_o2}</code>.</li>
+              <li>Handle failures gracefully — a bad sequence reports an error instead of crashing the pipeline.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="modcard" id="mod-5">
+        <div class="modcard-head"><span class="modcard-num">05</span><span class="modcard-name">explainability-layer</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> show which fingerprint features drove the chosen sequence, instead of a black box.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>For tree-based models: extract feature importances directly.</li>
+              <li>For KNN: show the nearest training-set neighbors and what sequence they used, as explanation-by-example.</li>
+              <li>Convert raw importances into short human-readable statements (e.g. "high loop depth pushed toward loop-unrolling passes").</li>
+              <li>Package as <code>explain(fingerprint, model, prediction) -&gt; [(feature, contribution, note)]</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="modcard" id="mod-6">
+        <div class="modcard-head"><span class="modcard-num">06</span><span class="modcard-name">dashboard</span></div>
+        <div class="modcard-body">
+          <p class="modcard-goal"><b>Goal —</b> tie every module together into one interactive demo surface.</p>
+          <details>
+            <summary>steps</summary>
+            <ul class="steps">
+              <li>Build a Flask backend exposing /extract, /predict, /benchmark, /explain (or one combined /run endpoint).</li>
+              <li>Build the frontend: paste-in code editor, a Run butto
