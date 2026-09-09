@@ -50,10 +50,10 @@ sucheendra@Suchee-laptop:~/Desktop/optimind$
 
 
 **Task 2 — Confirm the toolchain works end-to-end**
-- [ ] Write a trivial `test.c`
-- [ ] `clang -S -emit-llvm test.c -o test.ll` — open the file, read real IR at least once
-- [ ] `opt -passes=mem2reg -S test.ll -o test_opt.ll` — confirm it runs clean
-- [ ] Diff `test.ll` against `test_opt.ll` to see exactly what one pass changes
+- [ ] Write a trivial `sample.c`
+- [ ] `clang -S -emit-llvm sample.c -o sample.ll` — open the file, read real IR at least once
+- [ ] `opt -passes=mem2reg -S sample.ll -o sample_opt.ll` — confirm it runs clean
+- [ ] Diff `sample.ll` against `sample_opt.ll` to see exactly what one pass changes
 
 **Task 3 — Python environment**
 - [ ] `python3 -m venv venv` and activate it
