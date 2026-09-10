@@ -1,16 +1,12 @@
-#include <stdio.h>
-
-int main() {
-    int a , b;
-    a = 10;
-    b = 100;
-    printf("%d\n", a);
-    for (int i = 0; i < 10; i++) {
-        a = a + b;
-        b += 10;
-    }
-    printf("%d\n", a);
-    printf("%d\n", b);
-    return 0;
+int calculate(int x) {
+    int a = x + 10;
+    int b = a * 2;
+    int c = b - 5;
+    return c;
 }
 
+int main() {
+    int x = 10;
+    int result = calculate(x);
+    return result;
+}

@@ -50,15 +50,17 @@ sucheendra@Suchee-laptop:~/Desktop/optimind$
 
 
 **Task 2 — Confirm the toolchain works end-to-end**
-- [ ] Write a trivial `sample.c`
-- [ ] `clang -S -emit-llvm sample.c -o sample.ll` — open the file, read real IR at least once
-- [ ] `opt -passes=mem2reg -S sample.ll -o sample_opt.ll` — confirm it runs clean
-- [ ] Diff `sample.ll` against `sample_opt.ll` to see exactly what one pass changes
+- [X] Write a trivial `sample.c` (here clang does  some of the optimizations , so had to use a different flags while getting the llvm for the same)
+- [X] `clang -S -emit-llvm sample.c -o sample.ll` — open the file, read real IR at least once
+- ` clang -O0 -Xclang -disable-O0-optnone -S -emit-llvm sample.c -o sample.ll`
+- Above code is the modified version used to see some of the differences 
+- [X] `opt -passes=mem2reg -S sample.ll -o sample_opt.ll` — confirm it runs clean
+- [X] Diff `sample.ll` against `sample_opt.ll` to see exactly what one pass changes
 
 **Task 3 — Python environment**
-- [ ] `python3 -m venv venv` and activate it
-- [ ] `pip install llvmlite scikit-learn pandas numpy flask joblib`
-- [ ] `python -c "import llvmlite; print(llvmlite.__version__)"` — confirm it imports cleanly now, since version mismatches with your installed LLVM are the most likely early failure point
+- [X] `python3 -m venv venv` and activate it
+- [X] `pip install llvmlite scikit-learn pandas numpy flask joblib`
+- [X] `python -c "import llvmlite; print(llvmlite.__version__)"` — confirm it imports cleanly now, since version mismatches with your installed LLVM are the most likely early failure point
 
 **Task 4 — Build a real test-program set**
 - [ ] Write or collect 3–4 small C programs of clearly different shapes: one loop-heavy, one branch-heavy, one arithmetic-heavy, one plain/mixed
